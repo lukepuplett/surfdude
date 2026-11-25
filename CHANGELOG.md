@@ -7,6 +7,7 @@ Go and Python share one version. The .NET packages have their own, because they 
 ### Added
 
 - **Go: file upload through a form** — `surf.File`, `surf.FileBytes(name, data)` and `surf.FileFromPath(path)`. A control whose `enctype` is `multipart/form-data` sends a `surf.File` value as a file part (name, media type, exact bytes) and every other value as an ordinary form field. A field with `"format": "binary"` must be given a file and a file fits no other field, both checked before anything is sent; a file given to a control that is not multipart is refused with a clear message. Python and C# follow before the release, so all three behave the same.
+- **Python: file upload through a form** — `File`, `file_bytes(name, data)` and `file_from_path(path)`, with the same rules as Go: a `multipart/form-data` control sends a `File` as a file part and other values as form fields (httpx writes the body and the boundary); a `format: binary` field must be given a file and a file fits no other field (`InvalidInputError`, before sending); a file given to a non-multipart control is refused (`InvalidInputError`, "cannot take a file").
 
 ## 0.6.1
 

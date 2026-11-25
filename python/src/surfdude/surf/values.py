@@ -11,6 +11,7 @@ from surfdude.hypertext import (
     MissingInputError,
     UnexpectedInputError,
 )
+from surfdude.surf.file import File
 
 Values = dict[str, Any]
 
@@ -51,6 +52,13 @@ def merge(control: Control, values: Values | None) -> dict[str, Any]:
 def check_schema(schema: dict[str, Any], val: Any) -> str:
     if not schema:
         return ""
+    # A binary field takes a file and nothing else, and a file fits no other field. Everything below
+    # (enums, lengths, patterns) is about text and numbers, so a file is settled here.
+    is_file = isinstance(val, File)
+    if schema.get("format") == "binary":
+        return "" if is_file else "must be a file (use file_bytes or file_from_path)"
+    if is_file:
+        return "must be text, not a file"
     t = schema.get("type")
     if isinstance(t, str):
         reason = _check_type(t, val)
