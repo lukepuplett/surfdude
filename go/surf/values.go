@@ -103,6 +103,20 @@ func checkSchema(schema hypertext.Schema, val any) string {
 		return ""
 	}
 
+	// A binary field takes a file and nothing else, and a file fits no other field. Everything below
+	// (enums, lengths, patterns) is about text and numbers, so a file is settled here.
+	_, isFile := val.(File)
+	if format, _ := schema["format"].(string); format == "binary" {
+		if !isFile {
+			return "must be a file (use surf.FileBytes or surf.FileFromPath)"
+		}
+
+		return ""
+	}
+	if isFile {
+		return "must be text, not a file"
+	}
+
 	if t, ok := schema["type"].(string); ok {
 		if reason := checkType(t, val); reason != "" {
 			return reason
