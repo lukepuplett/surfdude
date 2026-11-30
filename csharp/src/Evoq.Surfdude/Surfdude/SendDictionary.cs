@@ -41,6 +41,11 @@
 
                 foreach (object key in sendDic.Keys)
                 {
+                    if (sendDic[key] is SendFile)
+                    {
+                        continue; // a file is sent as a file: see SendFiles
+                    }
+
                     sendBag.Add(key.ToString(), sendDic[key].ToString());
                 }
 
@@ -53,7 +58,14 @@
 
                 foreach (var property in sendProperties)
                 {
-                    sendBag.Add(property.Name, property.GetValue(sendModel).ToString());
+                    object value = property.GetValue(sendModel);
+
+                    if (value is SendFile)
+                    {
+                        continue; // a file is sent as a file: see SendFiles
+                    }
+
+                    sendBag.Add(property.Name, value.ToString());
                 }
 
                 return sendBag;

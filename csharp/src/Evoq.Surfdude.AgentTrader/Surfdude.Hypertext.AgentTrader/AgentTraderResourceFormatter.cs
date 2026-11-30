@@ -10,7 +10,7 @@ namespace Evoq.Surfdude.Hypertext.AgentTrader
     /// <summary>
     /// Reads the AgentTrader response envelope and builds the requests its controls describe.
     /// </summary>
-    internal sealed class AgentTraderResourceFormatter : IHypertextResourceFormatter
+    internal sealed class AgentTraderResourceFormatter : IHypertextResourceFormatter, IHypertextFileRequestBuilder
     {
         private static readonly JsonSerializerOptions ModelOptions = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
 
@@ -58,6 +58,11 @@ namespace Evoq.Surfdude.Hypertext.AgentTrader
         public HttpRequestMessage BuildRequest(IDictionary<string, string> sendPairs, IHypertextControl hypertextControl)
         {
             return AgentTraderRequestBuilder.Build(sendPairs, hypertextControl);
+        }
+
+        public HttpRequestMessage BuildRequest(IDictionary<string, string> sendPairs, IDictionary<string, SendFile> files, IHypertextControl hypertextControl)
+        {
+            return AgentTraderRequestBuilder.Build(sendPairs, files, hypertextControl);
         }
 
         //

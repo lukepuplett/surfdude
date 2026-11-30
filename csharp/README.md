@@ -93,6 +93,16 @@ var surfer = AgentTraderSurfer.For("https://agenttrader.net/").WithHttpClient(cl
 await surfer.Wave().FromRoot().ThenSubmit("search-listings", new { make = "MINI" }).GoAsync();
 ```
 
+To send a file (a photo, say), pass a `SendFile` as a value. A control whose `enctype` is `multipart/form-data` sends it as a file part, and the other values as form fields:
+
+```csharp
+await surfer.Wave().FromRoot().Then("my-listing")
+    .ThenSubmit("add-photo", new { kind = "front", file = SendFile.FromPath("front.jpg") })
+    .GoAsync();
+```
+
+A field with `format: binary` must be given a `SendFile`, and a `SendFile` fits no other field. A mistake throws `FileInputException` before anything is sent.
+
 Every key on a link or action that the model has no member for, such as `requires`, `price`, `title` and `type`, is kept in `IHypertextControl.ControlData` as the JSON text the server sent. `AgentTraderControlData` names the common ones. Nothing in the core acts on them: a 401 or 402 is what tells the client a session or payment is needed (see `SignInHandler`). Status, notes, paging and problems have nowhere to go in the C# model yet, so the shared conformance cases check controls only.
 
 Dialect contract and fixtures: [docs/dialects.md](../docs/dialects.md). Prefilled **`value`** on simple `form` entries is merged on submit like AgentTrader `fields[].value` — see [Form values](../docs/model.md#form-values-for-api-writers-and-for-journeys).

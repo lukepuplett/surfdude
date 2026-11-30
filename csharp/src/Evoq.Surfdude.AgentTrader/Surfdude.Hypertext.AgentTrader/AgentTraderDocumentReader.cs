@@ -91,9 +91,11 @@ namespace Evoq.Surfdude.Hypertext.AgentTrader
         private static IHypertextInputControl ReadField(JsonElement field)
         {
             string schemaType = null;
+            string schemaFormat = null;
             if (field.TryGetProperty("schema", out var schema) && schema.ValueKind == JsonValueKind.Object)
             {
                 schemaType = Text(schema, "type");
+                schemaFormat = Text(schema, "format");
             }
 
             return new AgentTraderInput
@@ -102,6 +104,7 @@ namespace Evoq.Surfdude.Hypertext.AgentTrader
                 IsOptional = !(field.TryGetProperty("required", out var required) && required.ValueKind == JsonValueKind.True),
                 Value = field.TryGetProperty("value", out var value) ? ValueText(value) : null,
                 SchemaType = schemaType,
+                SchemaFormat = schemaFormat,
             };
         }
 
