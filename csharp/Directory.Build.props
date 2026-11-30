@@ -2,7 +2,7 @@
   <!-- The NuGet packages have their own version: they were already on 1.x when Go and Python (see /VERSION) were on 0.x.
        Bump with scripts/tag-release/bump-csharp-version.sh. See docs/releasing.md. -->
   <PropertyGroup>
-    <Version>1.1.0</Version>
-    <PackageVersion>1.1.0</PackageVersion>
+    <Version>1.2.0</Version>
+    <PackageVersion>1.2.0</PackageVersion>
   </PropertyGroup>
 </Project>

@@ -2,11 +2,13 @@
 
 Go and Python share one version. The .NET packages have their own, because they were already on 1.x on nuget.org (`Surfdude` and `Surfdude.SimpleJson.Client` 1.0.3) when the others were on 0.x. While a major version is 0, a minor release can break the API, and each break is listed first.
 
-## Unreleased
+## 0.7.0
+
+Adds sending a file through a form, in all three clients. No existing API changes. The .NET packages go to 1.2.0 (below); they are pushed to nuget.org by hand.
 
 ### Added
 
-- **Go: file upload through a form** — `surf.File`, `surf.FileBytes(name, data)` and `surf.FileFromPath(path)`. A control whose `enctype` is `multipart/form-data` sends a `surf.File` value as a file part (name, media type, exact bytes) and every other value as an ordinary form field. A field with `"format": "binary"` must be given a file and a file fits no other field, both checked before anything is sent; a file given to a control that is not multipart is refused with a clear message. Python and C# follow before the release, so all three behave the same.
+- **Go: file upload through a form** — `surf.File`, `surf.FileBytes(name, data)` and `surf.FileFromPath(path)`. A control whose `enctype` is `multipart/form-data` sends a `surf.File` value as a file part (name, media type, exact bytes) and every other value as an ordinary form field. A field with `"format": "binary"` must be given a file and a file fits no other field, both checked before anything is sent; a file given to a control that is not multipart is refused with a clear message. Python and C# do the same.
 - **Python: file upload through a form** — `File`, `file_bytes(name, data)` and `file_from_path(path)`, with the same rules as Go: a `multipart/form-data` control sends a `File` as a file part and other values as form fields (httpx writes the body and the boundary); a `format: binary` field must be given a file and a file fits no other field (`InvalidInputError`, before sending); a file given to a non-multipart control is refused (`InvalidInputError`, "cannot take a file").
 
 ### Added (C#, for the next .NET release, 1.2.0)
